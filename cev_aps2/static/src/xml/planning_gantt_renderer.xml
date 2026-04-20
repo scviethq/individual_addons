@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Inherit PlanningGanttRenderer.Pill để thêm tooltip khi hover -->
+    <!-- Template này sẽ được sử dụng sau khi patch PlanningGanttRenderer.pillTemplate -->
+    <t t-name="cev_aps2.PlanningGanttRenderer.Pill" t-inherit="planning.PlanningGanttRenderer.Pill" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_gantt_pill')]" position="attributes">
+            <attribute name="t-att-title">pill.tooltipInfo</attribute>
+        </xpath>
+    </t>
+
+    <!-- Inherit từ web_gantt.GanttRenderer.Pill nếu muốn áp dụng cho tất cả gantt -->
+    <t t-name="cev_aps2.GanttRenderer.Pill" t-inherit="web_gantt.GanttRenderer.Pill" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_gantt_pill')]" position="attributes">
+            <attribute name="t-att-title">pill.tooltipInfo</attribute>
+        </xpath>
+    </t>
+
+</templates>
+

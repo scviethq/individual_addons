@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Inherit the standard invoice report to print variant_description_sale
+        below the line description (line.name) when it is present.
+
+        The standard template loops over `lines_to_report` (Odoo 16/17) or
+        `invoice_lines` (Odoo 15) and renders each line's name in a <span>.
+        We find that span by its t-field attribute and append our extra line.
+    -->
+    <template id="report_invoice_document_inherit"
+              inherit_id="account.report_invoice_document">
+
+        <!--
+            Target: the <span> or <p> that renders line.name.
+            Works for Odoo 15, 16, and 17 because the attribute value
+            "line.name" is consistent across versions.
+        -->
+        <xpath expr="//*[@t-field='line.name']" position="after">
+            <t t-if="line.variant_description_sale">
+                <p t-out="line.variant_description_sale"
+                   style="margin:0; font-size:90%; color:#555;
+                          white-space:pre-wrap;"/>
+            </t>
+        </xpath>
+
+    </template>
+
+</odoo>

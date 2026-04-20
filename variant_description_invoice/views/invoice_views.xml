@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Odoo 17+ / 19: inherit account.view_move_form and target
+        invoice_line_ids > list (was <tree> in older versions).
+        The field name after product_id is 'name' (line description).
+    -->
+    <record id="view_move_form_variant_desc" model="ir.ui.view">
+        <field name="name">account.move.form.variant.description</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='name']"
+                   position="after">
+                <field name="variant_description_sale"
+                       optional="show"
+                       string="Variant Desc."/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

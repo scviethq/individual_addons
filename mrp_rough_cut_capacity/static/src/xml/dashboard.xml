@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mrp_rough_cut_capacity.Dashboard" t-owl="true">
+        <div class="rccp-dashboard">
+            <!-- Control Panel -->
+            <div class="rccp-control-panel o-control-panel">
+                <div class="container-fluid">
+                    <div class="row align-items-center py-3">
+                        <div class="col-md-3">
+                            <label class="form-label" t-esc="labelTimeRange"/>
+                            <select 
+                                class="form-select" 
+                                t-att-value="state.timeRange"
+                                t-on-change="onTimeRangeChange">
+                                <option value="current_year" t-esc="labelCurrentYear"/>
+                                <option value="next_year" t-esc="labelNextYear"/>
+                                <option value="custom" t-esc="labelCustom"/>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" t-esc="labelIntervalType"/>
+                            <select 
+                                class="form-select" 
+                                t-att-value="state.intervalType"
+                                t-on-change="onIntervalTypeChange">
+                                <option value="week" t-esc="labelWeekly"/>
+                                <option value="month" t-esc="labelMonthly"/>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button 
+                                type="button" 
+                                class="btn btn-primary"
+                                t-on-click="onFetchClick"
+                                t-att-disabled="state.loading">
+                                <t t-if="state.loading">
+                                    <i class="fa fa-spinner fa-spin me-2"/>
+                                    <span t-esc="labelLoading"/>
+                                </t>
+                                <t t-else="">
+                                    <i class="fa fa-refresh me-2"/>
+                                    <span t-esc="labelFetchRecalculate"/>
+                                </t>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div t-if="state.error" class="alert alert-danger m-3" role="alert">
+                <i class="fa fa-exclamation-triangle me-2"/>
+                <span t-esc="state.error"/>
+            </div>
+
+            <!-- Dashboard Body -->
+            <div t-if="!state.loading and !state.error and state.rccpData" class="rccp-dashboard-body">
+                <!-- Chart Section -->
+                <div class="rccp-chart-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" t-esc="labelCapacityVsDemandChart"/>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas t-ref="chartRef"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table Section -->
+                <div class="rccp-table-section mt-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" t-esc="labelWorkCenterDetails"/>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th t-esc="labelInterval"/>
+                                            <th t-esc="labelWorkCenter"/>
+                                            <th class="text-end" t-esc="labelRequiredHours"/>
+                                            <th class="text-end" t-esc="labelAvailableHours"/>
+                                            <th class="text-end" t-esc="labelUtilization"/>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="tableData" t-as="row" t-key="row.interval + '_' + row.workcenter_name">
+                                            <tr t-att-class="{'table-danger': row.is_overload}">
+                                                <td t-esc="row.interval"/>
+                                                <td t-esc="row.workcenter_name"/>
+                                                <td class="text-end" t-esc="formatNumber(row.required_hours)"/>
+                                                <td class="text-end" t-esc="formatNumber(row.available_hours)"/>
+                                                <td class="text-end">
+                                                    <span t-att-class="{'text-danger fw-bold': row.is_overload}">
+                                                        <t t-esc="formatNumber(row.utilization)"/>%
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div t-if="state.loading" class="text-center py-5">
+                <i class="fa fa-spinner fa-spin fa-3x text-primary"/>
+                <p class="mt-3" t-esc="labelLoadingRccpData"/>
+            </div>
+
+            <!-- Empty State -->
+            <div t-if="!state.loading and !state.error and !state.rccpData" class="text-center py-5">
+                <i class="fa fa-bar-chart fa-3x text-muted"/>
+                <p class="mt-3 text-muted" t-esc="labelNoDataAvailable"/>
+            </div>
+        </div>
+    </t>
+</templates>

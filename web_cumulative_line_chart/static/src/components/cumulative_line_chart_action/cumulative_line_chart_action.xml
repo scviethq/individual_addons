@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="web_cumulative_line_chart.CumulativeLineChartAction" owl="1">
+        <div class="o_cumulative_line_chart_action">
+            <!-- Header with reload button -->
+            <div class="o_cumulative_line_chart_header">
+                <h2><t t-esc="action.name"/></h2>
+                <button class="btn btn-primary" t-on-click="reload" t-att-disabled="state.loading">
+                    <i class="fa fa-refresh" t-att-class="{'fa-spin': state.loading}"/>
+                    <span>Reload</span>
+                </button>
+            </div>
+
+            <!-- Loading state -->
+            <div t-if="state.loading" class="o_cumulative_line_chart_loading">
+                <div class="spinner-border" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <p>Loading data...</p>
+            </div>
+
+            <!-- Error state -->
+            <div t-if="state.error and !state.loading" class="alert alert-danger" role="alert">
+                <strong>Error:</strong> <t t-esc="state.error"/>
+            </div>
+
+            <!-- No data state -->
+            <div t-if="!state.loading and !state.error and !hasData" class="alert alert-info" role="alert">
+                No data to display.
+            </div>
+
+            <!-- Charts container -->
+            <div t-if="hasData and !state.loading" class="o_cumulative_line_chart_container">
+                <!-- Render one chart for each group -->
+                <t t-foreach="groups" t-as="group" t-key="group.id">
+                    <div class="o_cumulative_line_chart_group">
+                        <h3 class="o_cumulative_line_chart_group_title">
+                            <t t-esc="group.label"/>
+                        </h3>
+                        <div class="o_cumulative_line_chart_wrapper">
+                            <canvas t-att-id="'canvas_' + group.id" t-att-data-group-id="group.id"/>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

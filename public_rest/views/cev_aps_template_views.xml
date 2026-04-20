@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_cev_aps_template_form" model="ir.ui.view">
+            <field name="name">cev.aps.data.template.form</field>
+            <field name="model">cev.aps.data.template</field>
+            <field name="arch" type="xml">
+                <form string="Template">
+                    <header>
+                        <field name="active" widget="boolean_toggle"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="code"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Cấu trúc dữ liệu" name="structure">
+                                <field name="structure_json"/>
+                                <field name="validation_rules"/>
+                            </page>
+                            <page string="Tài nguyên" name="resources">
+                                <field name="resource_ids"/>
+                            </page>
+                            <page string="Loại công việc" name="task_types">
+                                <field name="skill_ids"/>
+                            </page>
+                            <page string="Quy tắc" name="rules">
+                                <field name="rule_ids"/>
+                            </page>
+                            <page string="Mô tả" name="description">
+                                <field name="description"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+<!--                    <div class="oe_chatter">-->
+<!--                        <field name="message_follower_ids"/>-->
+<!--                        <field name="activity_ids"/>-->
+<!--                        <field name="message_ids"/>-->
+<!--                    </div>-->
+                </form>
+            </field>
+        </record>
+
+        <!-- List View -->
+        <record id="view_cev_aps_template_list" model="ir.ui.view">
+            <field name="name">cev.aps.data.template.list</field>
+            <field name="model">cev.aps.data.template</field>
+            <field name="arch" type="xml">
+                <list string="Templates">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="resource_ids" widget="many2many_tags"/>
+                    <field name="skill_ids" widget="many2many_tags"/>
+                    <field name="rule_ids" widget="many2many_tags"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_cev_aps_template_search" model="ir.ui.view">
+            <field name="name">cev.aps.data.template.search</field>
+            <field name="model">cev.aps.data.template</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm template">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="resource_ids"/>
+                    <field name="skill_ids"/>
+                    <field name="rule_ids"/>
+                    <filter string="Đang hoạt động" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Không hoạt động" name="inactive" domain="[('active', '=', False)]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_cev_aps_template" model="ir.actions.act_window">
+            <field name="name">Templates</field>
+            <field name="res_model">cev.aps.data.template</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo template đầu tiên
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo> 

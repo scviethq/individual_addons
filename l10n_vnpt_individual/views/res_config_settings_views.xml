@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_vnpt_individual" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.vnpt.individual</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='invoicing_settings']" position="after">
+                <block title="VNPT E-Invoice (Individual)" name="vnpt_individual_setting">
+                    <setting id="vnpt_individual_default_config" help="Cấu hình mặc định khi phát hành hóa đơn điện tử qua VNPT.">
+                        <field name="vnpt_indv_config_id"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

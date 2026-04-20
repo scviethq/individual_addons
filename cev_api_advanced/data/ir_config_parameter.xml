@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Rate limiting configuration -->
+        <record id="api_advanced_rate_limit_per_minute" model="ir.config_parameter">
+            <field name="key">api.advanced.rate_limit_per_minute</field>
+            <field name="value">100</field>
+        </record>
+        
+        <record id="api_advanced_rate_limit_per_hour" model="ir.config_parameter">
+            <field name="key">api.advanced.rate_limit_per_hour</field>
+            <field name="value">1000</field>
+        </record>
+        
+        <!-- Token rotation configuration -->
+        <record id="api_advanced_rotate_token_on_refresh" model="ir.config_parameter">
+            <field name="key">api.advanced.rotate_token_on_refresh</field>
+            <field name="value">False</field>
+        </record>
+        
+        <!-- Audit log retention (days) -->
+        <record id="api_advanced_audit_log_retention_days" model="ir.config_parameter">
+            <field name="key">api.advanced.audit_log_retention_days</field>
+            <field name="value">90</field>
+        </record>
+    </data>
+</odoo>
+

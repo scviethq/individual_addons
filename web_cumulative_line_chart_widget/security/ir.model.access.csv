@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cumulative_chart_demo,access_cumulative_chart_demo,model_cumulative_chart_demo,,1,1,1,1
+access_cumulative_chart_demo_line,access_cumulative_chart_demo_line,model_cumulative_chart_demo_line,,1,1,1,1
+

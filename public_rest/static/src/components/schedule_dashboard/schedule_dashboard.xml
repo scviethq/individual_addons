@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cev_aps.ScheduleDashboard" owl="1">
+        <div class="o_schedule_dashboard d-flex h-100">
+            <!-- Left Panel -->
+            <div class="o_schedule_left_panel flex-shrink-0" style="width: 300px;">
+                <!-- Resources List -->
+                <div class="o_schedule_resources mb-3">
+                    <div class="o_schedule_panel_header p-2 bg-light">
+                        <h5 class="m-0">Resources</h5>
+                    </div>
+                    <ListRenderer 
+                        list="state.resources"
+                        columns="[
+                            {name: 'name', string: 'Name', type: 'char'},
+                            {name: 'type', string: 'Type', type: 'char'},
+                            {name: 'capacity', string: 'Capacity', type: 'float'}
+                        ]"
+                    />
+                </div>
+                
+                <!-- Tasks List -->
+                <div class="o_schedule_tasks">
+                    <div class="o_schedule_panel_header p-2 bg-light">
+                        <h5 class="m-0">Tasks</h5>
+                    </div>
+                    <ListRenderer 
+                        list="state.tasks"
+                        columns="[
+                            {name: 'name', string: 'Name', type: 'char'},
+                            {name: 'skill_id', string: 'Type', type: 'many2one'},
+                            {name: 'planned_duration', string: 'Duration', type: 'float'}
+                        ]"
+                    />
+                </div>
+            </div>
+
+            <!-- Right Panel - Gantt Chart -->
+            <div class="o_schedule_right_panel flex-grow-1 ms-3">
+                <GanttRenderer
+                    records="state.schedules"
+                    dateStartField="'start_datetime'"
+                    dateStopField="'end_datetime'"
+                    decorations="{
+                        'danger': record => record.state === 'error',
+                        'warning': record => record.state === 'draft',
+                        'success': record => record.state === 'done'
+                    }"
+                    defaultGroupBy="['session_id', 'resource_ids']"
+                    scales="['day', 'week', 'month']"
+                />
+            </div>
+        </div>
+    </t>
+</templates> 

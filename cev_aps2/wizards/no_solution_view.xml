@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_no_solution_wizard_form">
+            <field name="name">no.solution.wizard.form</field>
+            <field name="model">no.solution.wizard</field>
+            <field name="arch" type="xml">
+                <form string="No Solution Wizard">
+                <sheet>
+                    <group>
+                        <field name="message" />
+                        <field name="mrp_area_id" invisible="1"/>
+                        <field name="recompute_percent" />
+                    </group>
+                </sheet>
+                 <footer>
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                    <button name="action_recompute" type="object" class="btn-primary" string="Recompute"/>
+                </footer>   
+                    
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

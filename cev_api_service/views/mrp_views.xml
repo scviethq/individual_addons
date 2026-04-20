@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data noupdate="1">
+        <menuitem
+            name="Planned Scenarios"
+            id="menu_mrp_scenario"
+            action="mrp_multi_level.mrp_area_action"
+            parent="mrp.mrp_planning_menu_root"
+            sequence="30"
+        />
+    </data>
+    <data>
+        <record model="ir.actions.act_window" id="mrp_multi_level.mrp_area_action">
+            <field name="name">Planned Scenarios</field>
+        </record>
+        <record id="mrp_multi_level.product_mrp_area_action" model="ir.actions.act_window">
+            <field name="name">Replenishment Rules</field>
+        </record>
+
+        <record id="planned_scenario_form" model="ir.ui.view">
+            <field name="name">mrp.area.scenario</field>
+            <field name="model">mrp.area</field>
+            <field name="inherit_id" ref="mrp_multi_level.mrp_area_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_open_planned_order" type="object" class="oe_stat_button" icon="fa-cubes">
+                        <field name="planned_orders_count" widget="statinfo" string="Planned Orders"/>
+                    </button>
+                </xpath>
+                <group name="settings" position="inside">
+                    <field name="start_date" decoration-danger="start_date and start_date &lt; current_date and id == False"/>
+                    <field name="end_date"/>
+                </group>
+                <xpath expr="//sheet" position="after">
+                    <chatter/>
+                </xpath>
+                <xpath expr="//sheet" position="before">
+                    <header>
+                        <button name="action_compute" string="Run MRP" type="object" class="oe_highlight" invisible="planned_orders_count != 0" />
+                        <button name="action_cleanup" string="Cleanup" type="object" invisible="planned_orders_count == 0" />
+                    </header>
+                    <field name="onboarding_data" invisible="1" />
+                    <widget name="mrp_onboarding" />
+                </xpath>
+                <xpath expr="//field[@name='calendar_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <field name="warehouse_id" position="before">
+                    <field name="user_id" />
+                    <field name="bom_ids" widget="many2many_tags" />
+                </field>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="product_mrp_area_form">
+            <field name="name">cev.product.mrp.area.form</field>
+            <field name="model">product.mrp.area</field>
+            <field name="inherit_id" ref="mrp_multi_level.product_mrp_area_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='mrp_area_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='location_proc_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='company_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+<!--                <xpath expr="//page[@name='mrp_moves']" position="attributes">-->
+<!--                    <attribute name="invisible">1</attribute>-->
+<!--                </xpath>-->
+<!--                <xpath expr="//page[@name='planned_orders']" position="attributes">-->
+<!--                    <attribute name="invisible">1</attribute>-->
+<!--                </xpath>-->
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="product_mrp_area_list">
+            <field name="name">product.mrp.area.list</field>
+            <field name="model">product.mrp.area</field>
+            <field name="type">list</field>
+            <field name="inherit_id" ref="mrp_multi_level.product_mrp_area_list"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="attributes">
+                    <attribute name="editable">bottom</attribute>
+                    <attribute name="create">0</attribute>
+                </xpath>
+                <field name="mrp_nbr_days" position="before">
+                    <field name="dispatch_strategy" />
+                </field>
+                <field name="mrp_area_id" position="replace" />
+                <field name="main_supplierinfo_id" position="replace" />
+            </field>
+        </record>
+
+        <record id="mrp_planned_order_view_list" model="ir.ui.view">
+            <field name="name">mrp.planned.order.list</field>
+            <field name="model">mrp.planned.order</field>
+            <field name="inherit_id" ref="mrp_multi_level.mrp_planned_order_view_list"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='mrp_area_id']" position="attributes">
+                    <attribute name="optional">hide</attribute>
+                </xpath>
+                <xpath expr="//field[@name='product_mrp_area_id']" position="attributes">
+                    <attribute name="optional">hide</attribute>
+                </xpath>
+                <xpath expr="//field[@name='origin']" position="attributes">
+                    <attribute name="optional">hide</attribute>
+                </xpath>
+                <xpath expr="//field[@name='qty_released']" position="attributes">
+                    <attribute name="sum">Total Released Qty</attribute>
+                </xpath>
+                <xpath expr="//field[@name='mrp_qty']" position="attributes">
+                    <attribute name="sum">Total Quantity</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="mrp_planned_order_view_form" model="ir.ui.view">
+            <field name="name">mrp.planned.order.form</field>
+            <field name="model">mrp.planned.order</field>
+            <field name="inherit_id" ref="mrp_multi_level.mrp_planned_order_view_form"/>
+            <field name="arch" type="xml">
+                <field name="mrp_move_down_ids" position="before">
+                    <field name="mrp_move_ids" readonly="True" />
+                </field>
+            </field>
+        </record>
+
+        <record id="cev_mrp_planned_order_action" model="ir.actions.act_window">
+            <field name="name">Planned Orders</field>
+            <field name="res_model">mrp.planned.order</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">list,form,pivot</field>
+        </record>
+
+
+        <record id="view_mrp_stock_demands_list" model="ir.ui.view">
+            <field name="name">mrp.stock.demand.list</field>
+            <field name="model">mrp.stock.demand</field>
+            <field name="arch" type="xml">
+                <list editable="bottom">
+                    <field name="product_id" />
+                    <field name="begin_date" />
+                    <field name="demand_date" />
+                    <field name="demand_qty" readonly="1" />
+                    <field name="fullfill_qty" />
+                    <field name="daily_qty" />
+                </list>
+            </field>
+        </record>
+
+        <record id="cev_mrp_stock_demands_action" model="ir.actions.act_window">
+            <field name="name">MRP Stock Demand</field>
+            <field name="res_model">mrp.stock.demand</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

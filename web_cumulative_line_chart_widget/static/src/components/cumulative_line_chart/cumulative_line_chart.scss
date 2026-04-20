@@ -1,0 +1,38 @@
+.o_cumulative_line_chart_widget {
+    width: 100%;
+    padding: 16px;
+    
+    .o_cumulative_line_chart_container {
+        position: relative;
+        width: 100%;
+        height: 400px;
+        min-height: 400px;
+        
+        canvas {
+            max-width: 100%;
+            height: 100% !important;
+        }
+    }
+    
+    .o_cumulative_line_chart_empty {
+        padding: 20px;
+        text-align: center;
+        
+        .alert {
+            margin: 0;
+        }
+    }
+}
+
+// Responsive cho mobile
+@media (max-width: 768px) {
+    .o_cumulative_line_chart_widget {
+        padding: 8px;
+        
+        .o_cumulative_line_chart_container {
+            height: 300px;
+            min-height: 300px;
+        }
+    }
+}
+

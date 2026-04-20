@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fb_config_user,fb.config.user,model_fb_config,base.group_user,1,1,1,1
+access_fb_config_manager,fb.config.manager,model_fb_config,base.group_system,1,1,1,1
+access_fb_post_user,fb.post.user,model_fb_post,base.group_user,1,1,1,1
+access_fb_post_manager,fb.post.manager,model_fb_post,base.group_system,1,1,1,1
+access_fb_campaign_rel_user,fb.campaign.rel.user,model_fb_campaign_rel,base.group_user,1,1,1,1
+access_fb_campaign_rel_manager,fb.campaign.rel.manager,model_fb_campaign_rel,base.group_system,1,1,1,1

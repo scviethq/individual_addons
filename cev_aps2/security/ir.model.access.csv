@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mrp_planned_constraint,mrp.planned.constraint,model_mrp_planned_constraint,stock.group_stock_user,1,1,1,1
+access_mrp_planned_operation,mrp.planned.operation,model_mrp_planned_operation,stock.group_stock_user,1,1,1,1
+access_mrp_resource_capacity,mrp.resource.capacity,model_mrp_resource_capacity,stock.group_stock_user,1,1,1,1
+access_mrp_planning_resource,mrp.planning.resource,model_mrp_planning_resource,stock.group_stock_user,1,1,1,1
+access_no_solution_wizard,no.solution.wizard,model_no_solution_wizard,stock.group_stock_user,1,1,1,1
+access_mrp_resource_group,mrp.resource.group stock,model_mrp_resource_group,stock.group_stock_user,1,1,1,1
+access_mrp_schedule_comparison,mrp.schedule.comparison,model_mrp_schedule_comparison,stock.group_stock_user,1,1,1,1
+

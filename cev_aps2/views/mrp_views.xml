@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="planned_scenario_form" model="ir.ui.view">
+            <field name="name">mrp.area.scenario</field>
+            <field name="model">mrp.area</field>
+            <field name="inherit_id" ref="mrp_multi_level.mrp_area_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_open_planned_operation" type="object" class="oe_stat_button" icon="fa-gear">
+                        <field name="planned_operation_count" widget="statinfo" string="Operations"/>
+                    </button>
+                    <button name="action_open_inventory" type="object" class="oe_stat_button" icon="fa-area-chart">
+                        <span>Inventory</span>
+                    </button>
+                    <button name="action_open_comparision" type="object" class="oe_stat_button" icon="fa-area-chart">
+                        <span>Comparision</span>
+                    </button>
+                </xpath>
+<!--                <xpath expr="//sheet" position="inside">-->
+<!--                        <button name="action_schedule" string="Schedule" type="object" class="oe_highlight" invisible="planned_operation_count == 0"/>-->
+<!--                </xpath>-->
+                <xpath expr="//sheet" position="inside">
+                    <notebook>
+                        <page string="Resources" name="resources">
+                            <button name="action_init_resources" type="object" string="Init Resource"/>
+                            <button name="action_gennerate_capacity" type="object" string="Generate detail" invisible="resource_group_ids == False"/>
+                            <group>
+<!--                                <group>-->
+                                    <field name="resource_group_ids" options="{'no_create': True}">
+                                        <list editable="bottom" decoration-danger="not_sync==True" create="false">
+                                            <field name="resource_group_id"/>
+                                            <field name="operation_ids" widget="many2many_tags" optional="hide"/>
+                                            <field name="resource_ids" widget="many2many_tags" />
+                                            <field name="quantity"/>
+                                        </list>
+                                    </field>
+<!--                                </group>-->
+<!--                                <group>-->
+<!--                                    <field name="resource_capacity_ids" string="Details">-->
+<!--                                        <list editable="bottom" decoration-warning="existed == False">-->
+<!--                                            <field name="resource_id"/>-->
+<!--                                            <field name="existed" invisible="1"/>-->
+<!--                                            <field name="bom_id"/>-->
+<!--                                            <field name="operation_tmpl_id" optional="hide"/>-->
+<!--                                            <field name="resource_type" optional="hide"/>-->
+<!--                                            <field name="capacity" decoration-info="capacity_type=='default'"/>-->
+<!--                                            <field name="time_start"/>-->
+<!--                                            <field name="time_stop"/>-->
+<!--                                            <field name="capacity_type" optional="hide"/>-->
+<!--                                        </list>-->
+<!--                                    </field>-->
+<!--                                </group>-->
+                            </group>
+
+                        </page>
+                        <page string="Constraints &amp; Evaluate" name="constraints">
+                            <group string="Setting">
+                                <group>
+                                    <field name="optimization_type" class="oe_inline" widget="radio"/>
+                                </group>
+                                <group>
+                                    <field name="max_time_in_seconds"/>
+                                </group>
+                            </group>
+                            <div class="text-muted" style="margin-bottom: 10px;">Among the possible solutions, prioritize:</div>
+                            <group>
+                                <field name="constraint_ids" widget="many2many_checkboxes"/>
+                            </group>
+                            <group groups="base.group_no_one">
+                                <group name="left" colspan="2">
+                                    <field name="input_data" class="h-100" groups="base.group_no_one"/>
+                                </group>
+                                <group name="right" colspan="2">
+                                    <field name="result_data" readonly="1" class="h-100" groups="base.group_no_one"/>
+                                </group>
+                            </group>
+                            <group string="Evaluate">
+                                <group>
+                                    <field name="soft_params" invisible="1"/>
+                                    <field name="makespan"/>
+                                    <field name="total_cost"/>
+                                    <field name="total_overtime"/>
+                                </group>
+                                <group>
+                                    <field name="actual_runtime"/>
+                                </group>
+
+                            </group>
+                        </page>
+<!--                        <page string="Evaluate" name="evaluate">-->
+<!--                            <group>-->
+<!--                                <field name="soft_params" invisible="1"/>-->
+<!--                                <field name="makespan"/>-->
+<!--                                <field name="total_cost"/>-->
+<!--                                <field name="total_overtime"/>-->
+<!--                            </group>-->
+<!--                        </page>-->
+                    </notebook>
+                </xpath>
+            </field>
+        </record>
+        <record id="planned_scenario_form_inherit" model="ir.ui.view">
+            <field name="name">mrp.area.scenario_inherit</field>
+            <field name="model">mrp.area</field>
+            <field name="inherit_id" ref="cev_mrp2.planned_scenario_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="action_schedule" string="Schedule" type="object" class="oe_highlight" invisible="planned_operation_count == 0"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_mrp_planning_resource_list" model="ir.ui.view">
+            <field name="name">mrp.planning.resource.list</field>
+            <field name="model">mrp.planning.resource</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" decoration-danger="not_sync==True">
+                    <field name="resource_group_id" widget="many2one"/>
+                    <field name="operation_ids" widget="many2many_tags"/>
+                    <field name="resource_ids" widget="many2many_tags"/>
+                    <field name="quantity" />
+                    <field name="on_group_qty"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="cev_mrp_planning_resource_action" model="ir.actions.act_window">
+            <field name="name">MRP Planning Resource</field>
+            <field name="res_model">mrp.planning.resource</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+<!--        Resource Capacity-->
+        <record id="view_mrp_resource_capacity_search" model="ir.ui.view">
+            <field name="name">mrp.resource.capacity.search</field>
+            <field name="model">mrp.resource.capacity</field>
+            <field name="arch" type="xml">
+                <search string="Search Resources Capacity">
+                    <field name="group_id"/>
+                    <field name="resource_id"/>
+                    <field name="resource_type"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Resource Group" name="group_by_group" context="{'group_by': 'group_id'}"/>
+                        <filter string="Resource" name="group_by_resource" context="{'group_by': 'resource_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_mrp_resource_capacity_list" model="ir.ui.view">
+            <field name="name">mrp.resource.capacity.list</field>
+            <field name="model">mrp.resource.capacity</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" decoration-warning="existed == False">
+                        <field name="group_id" widget="many2one" optional="hide"/>
+                        <field name="resource_id"/>
+                        <field name="existed" invisible="1" optional="hide"/>
+                        <field name="bom_id"/>
+                        <field name="exclude"/>
+                        <field name="operation_tmpl_id" optional="hide"/>
+                        <field name="resource_type" optional="hide"/>
+                        <field name="capacity" decoration-info="capacity_type=='default'"/>
+                        <field name="time_start"/>
+                        <field name="time_stop"/>
+                        <field name="capacity_type" optional="hide"/>
+                    </list>
+            </field>
+        </record>
+
+        <record id="cev_mrp_resource_capacity_action" model="ir.actions.act_window">
+            <field name="name">MRP Resource Capaccity</field>
+            <field name="res_model">mrp.resource.capacity</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="search_view_id" ref="view_mrp_resource_capacity_search"/>
+            <field name="context">{'search_default_group_by_group': True}</field>
+            <field name="view_mode">list</field>
+        </record>
+
+        <record id="mrp_move_view_form" model="ir.ui.view">
+            <field name="name">mrp.move.form.aps</field>
+            <field name="model">mrp.move</field>
+            <field name="inherit_id" ref="mrp_multi_level.mrp_move_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='mrp_type']" position="after">
+                    <field name="planned_order_ids">
+                        <list>
+                            <field name="code"/>
+                            <field name="product_id"/>
+                        </list>
+                    </field>
+                </xpath>
+            </field>
+        </record>
+        <record id="mrp_planned_order_view_list" model="ir.ui.view">
+            <field name="name">mrp.planned.order.list.aps</field>
+            <field name="model">mrp.planned.order</field>
+            <field name="inherit_id" ref="mrp_multi_level.mrp_planned_order_view_list"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="code" readonly="1" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

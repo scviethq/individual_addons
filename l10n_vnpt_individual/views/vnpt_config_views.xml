@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_vnpt_individual_config_list" model="ir.ui.view">
+        <field name="name">l10n_vnpt_individual.config.list</field>
+        <field name="model">l10n_vnpt_individual.config</field>
+        <field name="arch" type="xml">
+            <list string="Cấu hình VNPT">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="tax_code"/>
+                <field name="template_code"/>
+                <field name="serial_number"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_vnpt_individual_config_form" model="ir.ui.view">
+        <field name="name">l10n_vnpt_individual.config.form</field>
+        <field name="model">l10n_vnpt_individual.config</field>
+        <field name="arch" type="xml">
+            <form string="Cấu hình VNPT">
+                <header>
+                    <button name="action_test_connection" type="object" string="Kiểm tra kết nối" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-pencil-square-o">
+                            <field name="invoice_count" widget="statinfo" string="Hóa đơn"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+            </group>
+                        <group>
+                            <field name="auto_send_on_post"/>
+            </group>
+                    </group>
+                    <notebook>
+                        <page string="API" name="api">
+                            <group>
+                                <field name="api_url" placeholder="https://.../PublishService.asmx"/>
+                                <field name="portal_url"/>
+                            </group>
+                            <group string="Tài khoản">
+                                <field name="service_username"/>
+                                <field name="service_password" password="True"/>
+                                <field name="employee_account"/>
+                                <field name="employee_password" password="True"/>
+                            </group>
+                            <group string="Hóa đơn">
+                                <field name="tax_code"/>
+                                <field name="template_code"/>
+                                <field name="serial_number"/>
+                                <field name="convert_tcvn3"/>
+                            </group>
+                        </page>
+                        <page string="Người bán (NBan)" name="seller">
+                            <group>
+                                <field name="seller_name"/>
+                                <field name="seller_address"/>
+                                <field name="seller_phone"/>
+                                <field name="seller_bank_name"/>
+                                <field name="seller_bank_account"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_vnpt_individual_config" model="ir.actions.act_window">
+        <field name="name">Cấu hình VNPT</field>
+        <field name="res_model">l10n_vnpt_individual.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_l10n_vnpt_individual_config"
+              name="VNPT E-Invoice (Individual)"
+              parent="account.menu_finance_configuration"
+              action="action_l10n_vnpt_individual_config"
+              sequence="80"
+              groups="account.group_account_manager"/>
+</odoo>

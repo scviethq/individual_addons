@@ -1,0 +1,2 @@
+# Thư viện Python cho Facebook Marketing API (Odoo 18 - Facebook Ads Manager)
+facebook-business>=19.0.0

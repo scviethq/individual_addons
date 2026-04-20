@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- 
+            Example usage of KPI Card widget on res.partner form view
+            To use, you need to:
+            1. Add numeric fields to res.partner model (or other model)
+            2. Create form view with widget="kpi_card" and options
+        -->
+        
+        <record id="res_partner_form_view_kpi_example" model="ir.ui.view">
+            <field name="name">res.partner.form.kpi.example</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form string="Partner Form with KPI Cards">
+                    <sheet>
+                        <!-- Header with basic information -->
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Partner Name"/>
+                            </h1>
+                        </div>
+                        
+                        <!-- KPI Cards Section - Display 4 KPIs side by side -->
+                        <div class="row mt-3 mb-3">
+                            <!-- KPI Card 1: Revenue (with Python method) -->
+                            <div class="col-12 col-md-3">
+                                <field 
+                                    name="credit" 
+                                    widget="kpi_card"
+                                    nolabel="1"
+                                    options="{'label': 'Revenue', 'icon': 'fa-line-chart', 'color': 'bg-primary',
+                                              'object_method': 'action_open_invoice'}"/>
+                            </div>
+                            
+                            <!-- KPI Card 2: Debt (with Python method) -->
+                            <div class="col-12 col-md-3">
+                                <field 
+                                    name="debit" 
+                                    widget="kpi_card"
+                                    nolabel="1"
+                                    options="{'label': 'Debt', 'icon': 'fa-money-bill-wave', 'color': 'bg-danger',
+                                              'object_method': 'action_open_invoice'}"/>
+                            </div>
+                            
+                            <!-- KPI Card 3: Partner ID (no method) -->
+                            <div class="col-12 col-md-3">
+                                <field 
+                                    name="id" 
+                                    widget="kpi_card"
+                                    nolabel="1"
+                                    options="{'label': 'Partner ID', 'icon': 'fa-user', 'color': 'bg-success'}"/>
+                            </div>
+                            
+                            <!-- KPI Card 4: Rating (no method) -->
+                            <div class="col-12 col-md-3">
+                                <field 
+                                    name="id" 
+                                    widget="kpi_card"
+                                    nolabel="1"
+                                    options="{'label': 'Rating', 'icon': 'fa-star', 'color': 'bg-warning'}"/>
+                            </div>
+                        </div>
+                        
+                        <!-- Other form fields -->
+                        <group>
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="mobile"/>
+                        </group>
+                        
+                        <group>
+                            <field name="street"/>
+                            <field name="city"/>
+                            <field name="country_id"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- 
+            USAGE GUIDE:
+            
+            1. Basic syntax:
+               <field name="field_name" widget="kpi_card" nolabel="1" 
+                      options="{'label': 'Title', 'icon': 'fa-icon-name', 'color': 'bg-primary'}"/>
+            
+            2. Options parameters:
+               - label: Title displayed on card (default: field name)
+               - icon: FontAwesome icon class (default: 'fa-chart-line')
+               - color: Color class (default: 'bg-primary')
+                 Available colors:
+                 
+                 Basic colors:
+                 * bg-primary, bg-success, bg-info, bg-warning, bg-danger
+                 * bg-secondary, bg-dark, bg-red, bg-blue
+                 
+                 Purple & Violet:
+                 * bg-purple, bg-gradient-purple, bg-violet, bg-gradient-violet
+                 * bg-indigo, bg-gradient-indigo
+                 
+                 Pink & Rose:
+                 * bg-pink, bg-gradient-pink, bg-rose, bg-gradient-rose
+                 
+                 Orange & Amber:
+                 * bg-orange, bg-gradient-orange, bg-amber, bg-gradient-amber
+                 
+                 Teal & Cyan:
+                 * bg-teal, bg-gradient-teal, bg-cyan, bg-gradient-cyan
+                 
+                 Green & Emerald:
+                 * bg-emerald, bg-gradient-emerald, bg-lime, bg-gradient-lime
+                 
+                 Sky & Blue:
+                 * bg-sky, bg-gradient-sky, bg-blue, bg-gradient-blue
+                 
+                 Special multi-color gradients:
+                 * bg-gradient-sunset (orange-pink-purple)
+                 * bg-gradient-ocean (cyan-blue-indigo)
+                 * bg-gradient-forest (emerald-green)
+                 * bg-gradient-fire (amber-orange-red)
+                 * bg-gradient-royal (indigo-purple-pink)
+                 * bg-gradient-tropical (teal-emerald-lime)
+                 * bg-gradient-cosmic (blue-purple-pink)
+                 * bg-gradient-mint (emerald-teal-cyan)
+                 * bg-gradient-gold (yellow-amber-orange)
+                 * bg-gradient-silver (gray shades)
+            
+            3. Supported field types:
+               - float: Decimal number
+               - integer: Integer number
+               - monetary: Currency
+            
+            4. Example with monetary field:
+               <field name="amount_total" widget="kpi_card" nolabel="1"
+                      options="{'label': 'Total Amount', 'icon': 'fa-dollar-sign', 'color': 'bg-success'}"/>
+            
+            5. Responsive layout:
+               - Use Bootstrap grid: col-12 col-md-3 for 4 cards on desktop
+               - Automatically responsive on mobile (col-12)
+            
+            6. Click action - Execute Python method when clicking on card:
+               
+               <field name="credit" widget="kpi_card" nolabel="1"
+                      options="{'label': 'Revenue', 'icon': 'fa-line-chart', 'color': 'bg-primary',
+                                'object_method': 'action_open_invoice'}"/>
+               
+               When card is clicked, it will call the Python method 'action_open_invoice' 
+               on the current record's model. The method should be defined in your Python model:
+               
+               Example Python method:
+               def action_open_invoice(self):
+                   # Your logic here
+                   return {
+                       'type': 'ir.actions.act_window',
+                       'name': 'Invoices',
+                       'res_model': 'account.move',
+                       'view_mode': 'list,form',
+                       'domain': [('partner_id', '=', self.id)],
+                   }
+               
+               Note: The method will be called with the current record ID. After execution,
+               the record will be automatically reloaded to refresh the data.
+        -->
+    </data>
+</odoo>
+

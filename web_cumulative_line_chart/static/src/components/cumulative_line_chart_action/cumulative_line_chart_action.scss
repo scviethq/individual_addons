@@ -1,0 +1,108 @@
+.o_cumulative_line_chart_action {
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    .o_cumulative_line_chart_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #dee2e6;
+
+        h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+            color: #212529;
+        }
+
+        button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    }
+
+    .o_cumulative_line_chart_loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 20px;
+        color: #6c757d;
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin: 0;
+            font-size: 16px;
+        }
+    }
+
+    .o_cumulative_line_chart_container {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .o_cumulative_line_chart_group {
+        background: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+        .o_cumulative_line_chart_group_title {
+            margin: 0 0 20px 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #495057;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .o_cumulative_line_chart_wrapper {
+            position: relative;
+            height: 400px;
+            min-height: 400px;
+
+            canvas {
+                max-height: 100%;
+            }
+        }
+    }
+
+    // Responsive design
+    @media (max-width: 768px) {
+        padding: 15px;
+
+        .o_cumulative_line_chart_header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+
+            h2 {
+                font-size: 20px;
+            }
+        }
+
+        .o_cumulative_line_chart_group {
+            padding: 15px;
+
+            .o_cumulative_line_chart_wrapper {
+                height: 300px;
+                min-height: 300px;
+            }
+        }
+    }
+}
+

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_cev_aps_session_form" model="ir.ui.view">
+            <field name="name">cev.aps.scheduling.session.form</field>
+            <field name="model">cev.aps.scheduling.session</field>
+            <field name="arch" type="xml">
+                <form string="Compute session">
+                    <header>
+                        <button name="action_validate" string="Validate" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                        <button name="action_calculate" string="Compute" type="object" class="oe_highlight" invisible="state != 'validated'"/>
+                        <button name="action_save" string="Save" type="object" class="oe_highlight" invisible="state != 'calculated'"/>
+                        <button name="action_reset" string="Reset" type="object" invisible="state not in ['validated', 'calculated', 'error']"/>
+                        <button name="action_open_create_rule_wizard" type="object" string="Add Rule" class="oe_highlight"/>
+                        <button name="convert_to_input_data" string="Convert" type="object" class="oe_highlight"/>
+                        <button name="action_save_schedule" string="Save Schedule" type="object" class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,validated,calculated,saved"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group name="left" colspan="2">
+<!--                                <field name="template_id" options="{'no_create': True, 'no_open': True}"/>-->
+<!--                                <field name="algorithm_id" options="{'no_create': True, 'no_open': True}"/>-->
+                                <field name="is_persistent"/>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                                <field name="central_resource_type" widget="selection"/>
+                            </group>
+                            <group name="right" colspan="2">
+                                <field name="create_date" readonly="1"/>
+                                <field name="processing_time" widget="float_time" readonly="1"/>
+<!--                                <field name="json_input_data"/>-->
+                            </group>
+                        </group>
+                        <notebook>
+
+<!--                            <page string="Item Capacities" name="item_capacities">-->
+<!--                                <field name="item_capacity_ids">-->
+<!--                                    <list editable="bottom">-->
+<!--                                        <field name="resource_id"/>-->
+<!--                                        <field name="type"/>-->
+<!--                                        <field name="item_code"/>-->
+<!--                                        <field name="capacity"/>-->
+<!--                                        <field name="duration"/>-->
+<!--                                        <field name="setup_time"/>-->
+<!--                                        <field name="lag_time"/>-->
+<!--                                    </list>-->
+<!--                                </field>-->
+<!--                            </page>-->
+                            <page string="Rules" name="rules">
+                                <field name="rule_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="rule_json" widget="ace"/>
+                                        <!-- <field name="rule_type"/> -->
+                                        <field name="active"/>
+                                    </list>
+                                </field>
+                            </page>
+                            
+                            <page string="Input Data" name="input">
+                                <field name="input_data" class="h-100"/>
+                            </page>
+                            <page string="Result" name="result">   
+                                <field name="result_data" readonly="1" class="h-100"/>
+                            </page>
+                            <page string="Production Schedule" name="schedules">
+                                <field name="schedule_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="task_id"/>
+                                        <field name="resource_id"/>
+                                        <field name="start_datetime"/>
+                                        <field name="end_datetime"/>
+                                        <field name="duration" widget="float_time"/>
+                                        <field name="state"/>
+                                    </list>
+                                </field>
+                            </page>
+<!--                            <page string="Task Types" name="task_types" invisible="1">-->
+<!--                                <field name="skill_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}"/>-->
+<!--                            </page>-->
+                            <page string="Error Log" name="error_log" invisible="error_log == False">
+                                <field name="error_log" readonly="1" class="h-100"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter" invisible="1">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- List View -->
+        <record id="view_cev_aps_session_list" model="ir.ui.view">
+            <field name="name">cev.aps.scheduling.session.list</field>
+            <field name="model">cev.aps.scheduling.session</field>
+            <field name="arch" type="xml">
+                <list string="Phiên tính toán">
+                    <field name="name"/>
+<!--                    <field name="template_id"/>-->
+<!--                    <field name="algorithm_id"/>-->
+                    <field name="create_date"/>
+                    <field name="processing_time" widget="float_time"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_cev_aps_session_search" model="ir.ui.view">
+            <field name="name">cev.aps.scheduling.session.search</field>
+            <field name="model">cev.aps.scheduling.session</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm phiên tính toán">
+                    <field name="name"/>
+<!--                    <field name="template_id"/>-->
+<!--                    <field name="algorithm_id"/>-->
+                    <filter string="Nháp" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Đã kiểm tra" name="validated" domain="[('state', '=', 'validated')]"/>
+                    <filter string="Đã tính toán" name="calculated" domain="[('state', '=', 'calculated')]"/>
+                    <filter string="Đã lưu" name="saved" domain="[('state', '=', 'saved')]"/>
+                    <filter string="Lỗi" name="error" domain="[('state', '=', 'error')]"/>
+                    <separator/>
+                    <filter string="Hôm nay" name="today" domain="[('create_date', '&gt;=', context_today().strftime('%Y-%m-%d')), ('create_date', '&lt;', (context_today() + datetime.timedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                    <group expand="0" string="Group By">
+<!--                        <filter string="Template" name="group_by_template" context="{'group_by': 'template_id'}"/>-->
+<!--                        <filter string="Thuật toán" name="group_by_algorithm" context="{'group_by': 'algorithm_id'}"/>-->
+                        <filter string="Trạng thái" name="group_by_state" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_cev_aps_session" model="ir.actions.act_window">
+            <field name="name">Phiên tính toán</field>
+            <field name="res_model">cev.aps.scheduling.session</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new scheduling session
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo> 

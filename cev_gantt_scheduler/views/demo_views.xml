@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Demo form view -->
+        <record id="view_cev_gantt_demo_form" model="ir.ui.view">
+            <field name="name">cev.gantt.demo.form</field>
+            <field name="model">cev.gantt.demo</field>
+            <field name="arch" type="xml">
+                <form string="Gantt Demo">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Schedule Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="description"/>
+                            </group>
+                            <group>
+                                <field name="state"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Gantt Schedule" name="gantt">
+                                <field name="schedule_data" widget="gantt_scheduler" options="{'height': 400}"/>
+                            </page>
+                            <page string="Raw Data" name="raw">
+                                <field name="schedule_data" widget="text"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Demo list view -->
+        <record id="view_cev_gantt_demo_list" model="ir.ui.view">
+            <field name="name">cev.gantt.demo.list</field>
+            <field name="model">cev.gantt.demo</field>
+            <field name="arch" type="xml">
+                <list string="Gantt Demos">
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="create_date"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Demo action -->
+        <record id="action_cev_gantt_demo" model="ir.actions.act_window">
+            <field name="name">Gantt Demo</field>
+            <field name="res_model">cev.gantt.demo</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first Gantt Demo!
+                </p>
+                <p>
+                    This demo shows how to use the Gantt Scheduler widget
+                    to display and edit schedule data.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu item -->
+        <menuitem id="menu_cev_gantt_demo"
+                  name="Gantt Demo"
+                  parent="base.menu_custom"
+                  action="action_cev_gantt_demo"
+                  sequence="10"/>
+
+        <!-- Demo data -->
+        <record id="demo_gantt_1" model="cev.gantt.demo">
+            <field name="name">Production Schedule Demo</field>
+            <field name="description">Example production schedule with multiple work orders</field>
+            <field name="state">confirmed</field>
+            <field name="schedule_data">{
+  "tasks": [
+    {
+      "job_id": "WO1",
+      "name": "WO1_op1_1",
+      "task_id": "op1_1",
+      "resource": "R-MX02",
+      "start": 360,
+      "end": 420,
+      "quantity_on_res": 100
+    },
+    {
+      "job_id": "WO1",
+      "name": "WO1_op1_2",
+      "task_id": "op1_2",
+      "resource": "R-PK01",
+      "start": 420,
+      "end": 460,
+      "quantity_on_res": 100
+    },
+    {
+      "job_id": "WO2",
+      "name": "WO2_op2_1",
+      "task_id": "op2_1",
+      "resource": "R-MX02",
+      "start": 60,
+      "end": 150,
+      "quantity_on_res": 80
+    },
+    {
+      "job_id": "WO2",
+      "name": "WO2_op2_2",
+      "task_id": "op2_2",
+      "resource": "R-HP01",
+      "start": 150,
+      "end": 208,
+      "quantity_on_res": 80
+    },
+    {
+      "job_id": "WO3",
+      "name": "WO3_op3_1",
+      "task_id": "op3_1",
+      "resource": "R-MX01",
+      "start": 60,
+      "end": 145,
+      "quantity_on_res": 150
+    },
+    {
+      "job_id": "WO3",
+      "name": "WO3_op3_2",
+      "task_id": "op3_2",
+      "resource": "R-PK01",
+      "start": 145,
+      "end": 200,
+      "quantity_on_res": 150
+    },
+    {
+      "job_id": "WO3",
+      "name": "WO3_op3_3",
+      "task_id": "op3_3",
+      "resource": "R-HP01",
+      "start": 208,
+      "end": 308,
+      "quantity_on_res": 150
+    },
+    {
+      "job_id": "WO4",
+      "name": "WO4_op4_1",
+      "task_id": "op4_1",
+      "resource": "R-MX02",
+      "start": 150,
+      "end": 261,
+      "quantity_on_res": 240
+    },
+    {
+      "job_id": "WO4",
+      "name": "WO4_op4_2",
+      "task_id": "op4_2",
+      "resource": "R-HP01",
+      "start": 360,
+      "end": 514,
+      "quantity_on_res": 240
+    }
+  ],
+  "makespan": 514,
+  "total_cost": 514,
+  "dependencies": [
+    {
+      "task_id": "op1_2",
+      "depends_on_task_id": "op1_1",
+      "dependency_type": "finish_to_start",
+      "lag_time": 0
+    },
+    {
+      "task_id": "op2_2",
+      "depends_on_task_id": "op2_1",
+      "dependency_type": "finish_to_start",
+      "lag_time": 0
+    },
+    {
+      "task_id": "op3_2",
+      "depends_on_task_id": "op3_1",
+      "dependency_type": "finish_to_start",
+      "lag_time": 0
+    },
+    {
+      "task_id": "op3_3",
+      "depends_on_task_id": "op3_2",
+      "dependency_type": "finish_to_start",
+      "lag_time": 8
+    }
+  ]
+}</field>
+        </record>
+    </data>
+</odoo>

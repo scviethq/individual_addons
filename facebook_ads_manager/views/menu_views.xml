@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Actions (khai báo trước để menu tham chiếu) -->
+    <record id="action_fb_config" model="ir.actions.act_window">
+        <field name="name">Cấu hình Facebook Ads</field>
+        <field name="res_model">fb.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo cấu hình kết nối Facebook Marketing API (App ID, App Secret, Access Token, Ad Account ID).
+            </p>
+        </field>
+    </record>
+
+    <record id="action_fb_post" model="ir.actions.act_window">
+        <field name="name">Bài viết quảng cáo</field>
+        <field name="res_model">fb.post</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_draft': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo bài viết quảng cáo (tiêu đề, nội dung, ảnh, link) và đăng lên Facebook Ads.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_fb_campaign_rel" model="ir.actions.act_window">
+        <field name="name">Campaign / Ad Set</field>
+        <field name="res_model">fb.campaign.rel</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Liên kết Campaign và Ad Set có sẵn từ Facebook (tùy chọn).
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu chính Facebook Ads -->
+    <menuitem id="menu_facebook_ads_root"
+              name="Facebook Ads"
+              sequence="50"/>
+
+    <!-- Cấu hình -->
+    <menuitem id="menu_fb_config"
+              name="Cấu hình"
+              parent="menu_facebook_ads_root"
+              action="action_fb_config"
+              sequence="5"/>
+
+    <!-- Bài viết quảng cáo -->
+    <menuitem id="menu_fb_post"
+              name="Bài viết quảng cáo"
+              parent="menu_facebook_ads_root"
+              action="action_fb_post"
+              sequence="10"/>
+
+    <!-- Campaign / Ad Set (tùy chọn) -->
+    <menuitem id="menu_fb_campaign_rel"
+              name="Campaign / Ad Set"
+              parent="menu_facebook_ads_root"
+              action="action_fb_campaign_rel"
+              sequence="15"/>
+
+</odoo>

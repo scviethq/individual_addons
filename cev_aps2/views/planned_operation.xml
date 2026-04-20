@@ -1,0 +1,165 @@
+<odoo>
+    <data>
+         <record id="view_mrp_planned_operation_search" model="ir.ui.view">
+            <field name="name">mrp.planned.operation.search</field>
+            <field name="model">mrp.planned.operation</field>
+            <field name="arch" type="xml">
+                <search string="Search Resources">
+                    <field name="name"/>
+                    <field name="resource_code"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Group state" name="group_by_state" context="{'group_by': 'state'}"/>
+                        <filter string="Resource" name="group_by_resource" context="{'group_by': 'resource_id'}"/>
+                        <filter string="Source Document" name="group_by_origin" context="{'group_by': 'origin'}"/>
+                    </group>
+                    <filter string="Planned" name="planned_operation" domain="[('state', '=', 'planned')]"/>
+                    <filter string="Unplanned" name="unplanned_operation" domain="[('state', '=', 'planned')]"/>
+                </search>
+            </field>
+        </record>
+        <!-- Action cho mrp.planned.operation -->
+        <record id="action_mrp_planned_operation" model="ir.actions.act_window">
+            <field name="name">Planned Operations</field>
+            <field name="res_model">mrp.planned.operation</field>
+            <field name="view_mode">list,form,gantt,pivot,graph</field>
+            <field name="search_view_id" ref="view_mrp_planned_operation_search"/>
+            <field name="context">{"search_default_group_by_resource": 1, "search_default_group_by_state": 1, "planning_expand_resource": 1, "show_qty": 1 }</field>
+            <field name="help" type="html">
+                <p>
+                    planning Operations.
+                </p>
+            </field>
+        </record>
+
+        <!-- List view cho mrp.planned.operation -->
+        <record id="view_mrp_planned_operation_list" model="ir.ui.view">
+            <field name="name">mrp.planned.operation.list</field>
+            <field name="model">mrp.planned.operation</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="blocked_by_ids" widget="many2many_tags"/>
+                    <field name="mrp_area_id" optional="hide"/>
+<!--                    <field name="workcenter_id" optional="show"/>-->
+                    <field name="bom_id" optional="show"/>
+<!--                    <field name="resource_code"/>-->
+                    <field name="resource_id"/>
+                    <field name="planned_order_id"/>
+                    <field name="operation_id"/>
+                    <field name="release_date"/>
+                    <field name="date_start"/>
+                    <field name="date_finished"/>
+                    <field name="mrp_qty"/>
+                    <field name="duration"/>
+                    <field name="allocated_hours" optional="hide"/>
+                    <field name="allocated_percentage" optional="hide"/>
+                    <field name="work_hours" optional="hide"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+        <record id="view_mrp_planned_operation_form" model="ir.ui.view">
+            <field name="name">mrp.planned.operation.form</field>
+            <field name="model">mrp.planned.operation</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="locked_keys" invisible="1"/>
+                                <field name="name"/>
+                                <field name="mrp_area_id"/>
+                                <field name="workcenter_id" widget="lock_many2one"/>
+                                <field name="resource_id" />
+                                <field name="planned_order_id"/>
+                                <field name="mrp_qty"/>
+                                <field name="company_id"/>
+                            </group>
+                            <group>
+                                <field name="operation_id" invisible="1"/>
+                                <field name="release_date"/>
+                                <field name="due_date"/>
+                                <field name="date_start" widget="lock_daterange" options="{'plan_lock': 'locked_keys'}"/>
+                                <field name="date_finished" widget="lock_daterange" options="{'plan_lock': 'locked_keys'}"/>
+                                <field name="duration"/>
+                                <field name="state"/>
+                                <field name="employee_assigned_ids" widget="many2many_tags"/>
+                                <field name="blocked_by_ids" widget="many2many_tags"/>
+                                <field name="needed_by_ids" widget="many2many_tags" invisible="1"/>
+                                <field name="allocated_hours"/>
+                                <field name="allocated_percentage"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="view_mrp_planned_operation_gantt" model="ir.ui.view">
+            <field name="name">mrp.planned.operation.gantt</field>
+            <field name="model">mrp.planned.operation</field>
+            <field name="arch" type="xml">
+                <gantt
+                    form_view_id="%(view_mrp_planned_operation_form)d"
+                    date_start="start_datetime"
+                    date_stop="end_datetime"
+                    default_group_by="resource_id"
+                    default_range="week"
+                    default_scale="week"
+                    color="color"
+                    plan="false"
+                    string="Schedule"
+                    total_row="True"
+                    scales="day,week,month,year"
+                    precision="{'day': 'hour:full', 'week': 'day:full', 'month': 'day:full', 'year': 'day:full'}"
+                    decoration-warning="context_today() > date_start"
+                    decoration-danger="context_today() > date_finished"
+                    dependency_field="blocked_by_ids"
+                    dependency_inverted_field="needed_by_ids"
+                    display_unavailability="1"
+                    sample="1"
+                    progress_bar="resource_id"
+                    pill_label="True">
+                    <field name="allocated_hours"/>
+                    <field name="allocated_percentage"/>
+                    <field name="work_hours"/>
+                    <field name="state"/>
+                    <field name="color"/>
+                    <field name="start_datetime" invisible="1"/>
+                    <field name="end_datetime" invisible="1"/>
+                    <field name="date_start"/>
+                    <field name="date_finished"/>
+                    <field name="workcenter_id"/>
+                    <field name="operation_id"/>
+                    <field name="resource_id"/>
+                    <field name="employee_assigned_ids"/>
+                    <field name="blocked_by_ids"/>
+                    <field name="needed_by_ids"/>
+                    <field name="name"/>
+                </gantt>
+            </field>
+        </record>
+        <record id="view_mrp_planned_operation_pivot" model="ir.ui.view">
+            <field name="name">mrp.planned.operation.pivot</field>
+            <field name="model">mrp.planned.operation</field>
+            <field name="arch" type="xml">
+                <pivot string="Operation">
+                    <field name="allocated_hours" type="measure" />
+                    <field name="resource_id" type="row" />
+                    <field name="date_start" interval="day" type="col" />
+                </pivot>
+            </field>
+        </record>
+        <record id="view_mrp_planned_operation_graph" model="ir.ui.view">
+            <field name="name">mrp.planned.operation.graph</field>
+            <field name="model">mrp.planned.operation</field>
+            <field name="arch" type="xml">
+                <graph type="line" stacked="0">
+                    <field name="date_start" interval="day" type="row"/>
+                    <field name="allocated_hours" type="measure"/>
+                    <field name="resource_id" type="col"/>
+                </graph>
+            </field>
+        </record>
+
+    </data>
+</odoo>

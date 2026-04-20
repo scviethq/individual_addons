@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="web_kpi_card_widget.KpiCardField">
+        <div class="kpi-card-widget o_kpi_card" 
+             t-att-class="cardClasses"
+             t-on-click="onClick">
+            <div class="kpi-card-content">
+                <div class="kpi-card-icon">
+                    <i t-att-class="icon"/>
+                </div>
+                <div class="kpi-card-info">
+                    <div class="kpi-card-label">
+                        <t t-esc="label"/>
+                    </div>
+                    <div class="kpi-card-value">
+                        <t t-esc="formattedValue"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
+

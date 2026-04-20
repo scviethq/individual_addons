@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form Cấu hình Facebook Ads -->
+    <record id="view_fb_config_form" model="ir.ui.view">
+        <field name="name">fb.config.form</field>
+        <field name="model">fb.config</field>
+        <field name="arch" type="xml">
+            <form string="Cấu hình Facebook Ads">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_test_connection" type="object"
+                                class="oe_stat_button" icon="fa-plug"
+                                string="Kiểm tra kết nối"/>
+                    </div>
+                    <group>
+                        <group string="Thông tin ứng dụng">
+                            <field name="app_id" placeholder="App ID"/>
+                            <field name="app_secret" password="True" placeholder="App Secret"/>
+                            <field name="access_token" password="True" placeholder="Access Token"/>
+                        </group>
+                        <group string="Tài khoản quảng cáo">
+                            <field name="ad_account_id" placeholder="act_123456789"/>
+                            <field name="page_id" placeholder="Facebook Page ID"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List Cấu hình -->
+    <record id="view_fb_config_list" model="ir.ui.view">
+        <field name="name">fb.config.list</field>
+        <field name="model">fb.config</field>
+        <field name="arch" type="xml">
+            <list string="Cấu hình Facebook" create="1" delete="1">
+                <field name="display_name"/>
+                <field name="ad_account_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+</odoo>

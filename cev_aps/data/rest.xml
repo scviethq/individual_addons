@@ -1,0 +1,9 @@
+<odoo>
+  <data noupdate="1">
+    <record id="api_aps_services" model="base.rest.service.collection">
+      <field name="name">APS API Services</field>
+      <field name="usage">schedule</field>
+      <field name="service_ids" eval="[(4, ref('cev_aps.cev_aps.service'))]"/>
+    </record>
+  </data>
+</odoo>

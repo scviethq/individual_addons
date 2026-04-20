@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_cev_aps_rule_form" model="ir.ui.view">
+            <field name="name">cev.aps.rule.form</field>
+            <field name="model">cev.aps.rule</field>
+            <field name="arch" type="xml">
+                <form string="Quy tắc">
+                    <header>
+                        <field name="active" widget="boolean_toggle"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="rule_type"/>
+                                <field name="template_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Rules" name="rule">
+                                <field name="rule_json"/>
+                            </page>
+                            <page string="Description" name="description">
+                                <field name="description"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- List View -->
+        <record id="view_cev_aps_rule_list" model="ir.ui.view">
+            <field name="name">cev.aps.rule.list</field>
+            <field name="model">cev.aps.rule</field>
+            <field name="arch" type="xml">
+                <list string="Quy tắc">
+                    <field name="name"/>
+                    <field name="rule_type"/>
+                    <field name="template_ids" widget="many2many_tags"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_cev_aps_rule_search" model="ir.ui.view">
+            <field name="name">cev.aps.rule.search</field>
+            <field name="model">cev.aps.rule</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm quy tắc">
+                    <field name="name"/>
+                    <field name="rule_type"/>
+                    <filter string="Đang hoạt động" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Không hoạt động" name="inactive" domain="[('active', '=', False)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Loại quy tắc" name="group_by_type" context="{'group_by': 'rule_type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_cev_aps_rule" model="ir.actions.act_window">
+            <field name="name">Quy tắc</field>
+            <field name="res_model">cev.aps.rule</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo quy tắc đầu tiên
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo> 

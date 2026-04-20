@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_vnpt_individual" model="ir.ui.view">
+        <field name="name">account.move.form.vnpt.individual</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_vnpt_indv_send"
+                        type="object"
+                        string="Phát hành VNPT"
+                        class="oe_highlight"
+                        invisible="state != 'posted' or move_type not in ('out_invoice', 'out_refund') or vnpt_indv_state == 'sent' or company_id.country_code != 'VN'"
+                        groups="account.group_account_invoice"/>
+                <button name="action_vnpt_indv_fetch_pdf"
+                        type="object"
+                        string="Tải PDF VNPT"
+                        invisible="vnpt_indv_state != 'sent' or not vnpt_indv_fkey"
+                        groups="account.group_account_invoice"/>
+                <button name="action_vnpt_indv_download_pdf"
+                        type="object"
+                        string="Tải xuống PDF"
+                        invisible="not vnpt_indv_pdf"
+                        groups="account.group_account_invoice"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="VNPT" name="vnpt_individual" invisible="move_type not in ('out_invoice', 'out_refund') or company_id.country_code != 'VN'">
+                    <group>
+                        <group>
+                            <field name="vnpt_indv_config_id"/>
+                            <field name="vnpt_indv_fkey"/>
+                            <field name="vnpt_indv_invoice_no"/>
+                            <field name="vnpt_indv_state"/>
+                        </group>
+                        <group>
+                            <field name="vnpt_indv_pdf" filename="vnpt_indv_pdf_filename" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="vnpt_indv_raw_response" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

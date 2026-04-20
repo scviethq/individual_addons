@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- 
+            Client Action to display generic cumulative line chart.
+            
+            Tag name must match the tag registered in registry:
+            registry.category("actions").add("cumulative_line_chart_action", ...)
+        -->
+        <record id="action_cumulative_line_chart" model="ir.actions.client">
+            <field name="name">Cumulative Line Chart</field>
+            <field name="tag">cumulative_line_chart_action</field>
+            <field name="target">current</field>
+        </record>
+
+        <!-- 
+            Example usage with mrp.production model:
+            - Field mapping through context
+            - Domain to filter data
+        -->
+        <record id="action_cumulative_line_chart_mrp_production" model="ir.actions.client">
+            <field name="name">Production Schedule - Cumulative Chart</field>
+            <field name="tag">cumulative_line_chart_action</field>
+            <field name="target">current</field>
+            <field name="context" eval="{
+                'model': 'mrp.production',
+                'domain': [('state', 'in', ['confirmed', 'progress'])],
+                'mapping': {
+                    'date_field': 'date_start',
+                    'group_field': 'product_id',
+                    'group_label_field': 'product_id.name',
+                    'demand_field': 'product_qty',
+                    'planned_field': 'qty_produced'
+                }
+            }"/>
+        </record>
+
+        <!-- 
+            Example usage with another model (e.g., planning.slot):
+            - Can be reused for any model
+            - Just change mapping in context
+        -->
+        <record id="action_cumulative_line_chart_planning_slot" model="ir.actions.client">
+            <field name="name">Planning Slot - Cumulative Chart</field>
+            <field name="tag">cumulative_line_chart_action</field>
+            <field name="target">current</field>
+            <field name="context" eval="{
+                'model': 'planning.slot',
+                'domain': [],
+                'mapping': {
+                    'date_field': 'start_datetime',
+                    'group_field': 'resource_id',
+                    'group_label_field': 'resource_id.name',
+                    'demand_field': 'allocated_hours',
+                    'planned_field': 'allocated_hours'
+                }
+            }"/>
+        </record>
+        <menuitem
+          id="action_cumulative_chart_client"
+          name="Production Chart"
+          action="web_cumulative_line_chart.action_cumulative_line_chart_planning_slot"
+          parent="base.menu_custom"
+        />
+    </data>
+</odoo>
+

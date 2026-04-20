@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="mrp_area_form" model="ir.ui.view">
+            <field name="name">cev.aps.mrp.area.form</field>
+            <field name="model">mrp.area</field>
+            <field name="inherit_id" ref="mrp_multi_level.mrp_area_form" />
+            <field name="arch" type="xml">
+                <form>
+                    <div invisible="planned_orders_count == 0">
+                        <header position="inside">
+                            <button name="action_validate" string="Validate" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                            <button name="action_schedule" string="Compute" type="object" class="oe_highlight" invisible="state != 'validated'"/>
+                            <button name="action_reset" string="Reset" type="object" invisible="state not in ['validated', 'calculated']"/>
+    <!--                        <button name="action_open_create_rule_wizard" type="object" string="Add Rule" class="oe_highlight"/>-->
+                            <button name="convert_to_input_data" string="Prepare Input" type="object" class="oe_highlight" invisible="input_data != False"/>
+    <!--                       <button name="action_save_schedule" string="Save Schedule" type="object" class="oe_highlight"/>-->
+                            <field name="state" widget="statusbar" statusbar_visible="draft,validated,calculated"/>
+                        </header>
+                        <sheet position="inside">
+                            <group>
+                                <group name="left" colspan="2">
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="central_resource_type" widget="selection" invisible="1"/>
+                                </group>
+                            </group>
+                            <notebook>
+                                <page string="Input Data" name="input">
+                                    <field name="input_data" class="h-100" widget="ace"/>
+                                </page>
+    <!--                            <page string="Rules" name="rules">-->
+    <!--                                <field name="rule_ids">-->
+    <!--                                    <list editable="bottom">-->
+    <!--&lt;!&ndash;                                        <field name="name"/>&ndash;&gt;-->
+    <!--                                        <field name="rule_json" widget="ace"/>-->
+    <!--                                        <field name="active"/>-->
+    <!--                                    </list>-->
+    <!--                                </field>-->
+    <!--                            </page>-->
+                                <page string="Result" name="result">
+                                    <field name="result_data" readonly="1" class="h-100"/>
+                                </page>
+                            </notebook>
+                        </sheet>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

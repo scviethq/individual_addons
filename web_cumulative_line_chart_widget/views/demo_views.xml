@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Demo Form View using widget with JSON field -->
+    <record id="view_cumulative_chart_demo_form_json" model="ir.ui.view">
+        <field name="name">cumulative.chart.demo.form.json</field>
+        <field name="model">cumulative.chart.demo</field>
+        <field name="arch" type="xml">
+            <form string="Demo Cumulative Line Chart (JSON)">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    
+                    <group string="Cumulative Chart (using JSON field)">
+                        <field name="chart_data_json" 
+                               widget="cumulative_line_chart"
+                               nolabel="1"
+                               options="{'height': 400}"/>
+                    </group>
+                    
+                    <group string="JSON Data (editable)">
+                        <field name="chart_data_json" 
+                               widget="text"
+                               placeholder='[{"date": "2024-01-01", "order_qty": 100, "scheduled_qty": 80}, ...]'/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Demo Form View using widget with one2many field -->
+    <record id="view_cumulative_chart_demo_form_one2many" model="ir.ui.view">
+        <field name="name">cumulative.chart.demo.form.one2many</field>
+        <field name="model">cumulative.chart.demo</field>
+        <field name="arch" type="xml">
+            <form string="Demo Cumulative Line Chart (One2many)">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    
+                    <group string="Cumulative Chart (using One2many field)">
+                        <field name="chart_data_lines" 
+                               widget="cumulative_line_chart"
+                               nolabel="1"
+                               options="{'height': 400}"/>
+                    </group>
+                    
+                    <group string="Detailed Data">
+                        <field name="chart_data_lines" nolabel="1">
+                            <list>
+                                <field name="date"/>
+                                <field name="product_id"/>
+                                <field name="order_qty"/>
+                                <field name="scheduled_qty"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_cumulative_chart_demo_tree" model="ir.ui.view">
+        <field name="name">cumulative.chart.demo.tree</field>
+        <field name="model">cumulative.chart.demo</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_cumulative_chart_demo" model="ir.actions.act_window">
+        <field name="name">Demo Cumulative Line Chart</field>
+        <field name="res_model">cumulative.chart.demo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new record to demo cumulative chart widget
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_cumulative_chart_demo"
+              name="Demo Cumulative Chart"
+              parent="base.menu_custom"
+              action="action_cumulative_chart_demo"
+              sequence="100"/>
+</odoo>
+

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="web_cumulative_line_chart_widget.CumulativeLineChartField">
+        <div class="o_cumulative_line_chart_widget">
+            <div class="o_cumulative_line_chart_container" t-if="hasData">
+                <canvas t-ref="canvas"></canvas>
+            </div>
+            <div class="o_cumulative_line_chart_empty" t-if="!hasData">
+                <div class="alert alert-info">
+                    <i class="fa fa-info-circle"/> No data available to display chart.
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
+

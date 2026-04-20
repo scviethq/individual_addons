@@ -1,0 +1,28 @@
+.o_schedule_dashboard {
+    height: calc(100vh - 150px);
+    padding: 16px;
+    background-color: white;
+
+    .o_schedule_left_panel {
+        border-right: 1px solid #dee2e6;
+        padding-right: 16px;
+
+        .o_schedule_panel_header {
+            border: 1px solid #dee2e6;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .o_schedule_resources,
+        .o_schedule_tasks {
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+    }
+
+    .o_schedule_right_panel {
+        .o_gantt_view {
+            height: 100%;
+        }
+    }
+} 

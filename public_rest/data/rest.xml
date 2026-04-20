@@ -1,0 +1,9 @@
+<odoo>
+  <data noupdate="1">
+    <record id="mrp_api_services" model="base.rest.service.collection">
+      <field name="name">MRP API Services</field>
+      <field name="usage">demand</field>
+      <field name="service_ids" eval="[(4, ref('publict_rest.mrp.api.service'))]"/>
+    </record>
+  </data>
+</odoo>

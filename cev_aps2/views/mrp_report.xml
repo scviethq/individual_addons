@@ -1,0 +1,62 @@
+<odoo>
+    <record id="view_mrp_schedule_comparison_search" model="ir.ui.view">
+        <field name="name">mrp.schedule.comparison.search</field>
+        <field name="model">mrp.schedule.comparison</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="planned_order_id" />
+                <field name="date" />
+                <field name="mrp_area_id" />
+                <field name="order_qty" />
+                <field name="scheduled_qty" />
+                <field name="product_id" />
+            </search>
+        </field>
+    </record>
+    <record id="view_mrp_schedule_comparison_list" model="ir.ui.view">
+        <field name="name">mrp.schedule.comparison.list</field>
+        <field name="model">mrp.schedule.comparison</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="product_id" />
+                <field name="planned_order_id" />
+                <field name="origin"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_mrp_schedule_comparison_pivot" model="ir.ui.view">
+        <field name="name">mrp.schedule.comparison.pivot</field>
+        <field name="model">mrp.schedule.comparison</field>
+        <field name="arch" type="xml">
+            <pivot string="Comparison Pivot">
+<!--                <field name="origin" type="row"/>-->
+                <field name="product_id" type="row"/>
+                <field name="date"  interval="day" type="col"/>
+                <field name="order_qty" type="measure"/>
+                <field name="scheduled_qty" type="measure"/>
+                <field name="cumulative_order_qty" type="measure"/>
+                <field name="cumulative_scheduled_qty" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_mrp_schedule_comparison_graph" model="ir.ui.view">
+        <field name="name">mrp.schedule.comparison.graph</field>
+        <field name="model">mrp.schedule.comparison</field>
+        <field name="arch" type="xml">
+            <graph type="line" stacked="0">
+                <field name="date" interval="day" type="row"/>
+                <field name="type" type="col"/>
+                <field name="mrp_qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_mrp_schedule_comparison" model="ir.actions.act_window">
+        <field name="name">Order and Schedule</field>
+        <field name="res_model">mrp.schedule.comparison</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="search_view_id" ref="view_mrp_schedule_comparison_search" />
+    </record>
+
+</odoo>

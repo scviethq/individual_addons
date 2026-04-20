@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Client Action -->
+        <record id="action_cev_aps_schedule_dashboard" model="ir.actions.client">
+            <field name="name">Production Schedule Dashboard</field>
+            <field name="tag">cev_aps.schedule_dashboard</field>
+            <field name="target">current</field>
+            <field name="res_model">cev.aps.schedule</field>
+        </record>
+
+        <!-- Root Menu -->
+        <menuitem id="menu_cev_aps_root"
+            name="Production Scheduling"
+            web_icon="cev_aps,static/description/icon.png"
+            sequence="100"/>
+
+        <!-- Main Menu -->
+        <menuitem id="menu_cev_aps_main"
+            name="Scheduling"
+            parent="menu_cev_aps_root"
+            sequence="10"/>
+
+        <menuitem id="menu_cev_aps_schedule"
+            name="Production Schedule"
+            parent="menu_cev_aps_main"
+            action="action_cev_aps_schedule"
+            sequence="10"/>
+
+        <menuitem id="menu_cev_aps_schedule_dashboard"
+            name="Schedule Dashboard"
+            parent="menu_cev_aps_main"
+            action="action_cev_aps_schedule_dashboard"
+            sequence="15"/>
+
+        <menuitem id="menu_cev_aps_session"
+            name="Calculation Sessions"
+            parent="menu_cev_aps_main"
+            action="action_cev_aps_session"
+            sequence="20"/>
+
+        <menuitem id="menu_cev_aps_task"
+            name="Tasks"
+            parent="menu_cev_aps_main"
+            action="action_cev_aps_task"
+            sequence="30"/>
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_cev_aps_config"
+            name="Configuration"
+            parent="menu_cev_aps_root"
+            sequence="100"/>
+
+        <menuitem id="menu_cev_aps_resource"
+            name="Resources"
+            parent="menu_cev_aps_config"
+            action="action_cev_aps_resource"
+            sequence="10"/>
+
+        <menuitem id="menu_cev_aps_skill"
+            name="proudction Skill"
+            parent="menu_cev_aps_config"
+            action="action_cev_aps_skill"
+            sequence="20"/>
+
+        <menuitem id="menu_cev_aps_template"
+            name="Templates"
+            parent="menu_cev_aps_config"
+            action="action_cev_aps_template"
+            sequence="30"/>
+
+        <menuitem id="menu_cev_aps_rule"
+            name="Rules"
+            parent="menu_cev_aps_config"
+            action="action_cev_aps_rule"
+            sequence="40"/>
+
+        <menuitem id="menu_cev_aps_algorithm"
+            name="Algorithms"
+            parent="menu_cev_aps_config"
+            action="action_cev_aps_algorithm"
+            sequence="50"/>
+    </data>
+</odoo> 

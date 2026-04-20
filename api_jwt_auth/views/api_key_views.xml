@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View (List View) cho API Keys -->
+    <record id="view_api_key_tree" model="ir.ui.view">
+        <field name="name">api.key.tree</field>
+        <field name="model">api.key</field>
+        <field name="arch" type="xml">
+            <list string="API Keys" default_order="create_date desc">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="public_key"/>
+                <field name="is_active" widget="boolean_toggle"/>
+                <field name="expiration_date"/>
+                <field name="last_used_at"/>
+                <field name="usage_count"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View cho API Keys -->
+    <record id="view_api_key_form" model="ir.ui.view">
+        <field name="name">api.key.form</field>
+        <field name="model">api.key</field>
+        <field name="arch" type="xml">
+            <form string="API Key">
+                <header>
+                    <button name="action_activate" type="object" string="Activate"
+                            class="oe_highlight" if="!is_active"/>
+                    <button name="action_revoke" type="object" string="Revoke"
+                            class="oe_link" if="is_active"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="user_id" options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="public_key" readonly="1"/>
+                            <field name="is_active"/>
+                        </group>
+                        <group>
+                            <field name="expiration_date"/>
+                            <field name="last_used_at" readonly="1"/>
+                            <field name="usage_count" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <!-- Hiển thị secret key chỉ khi mới tạo (có secret_key_plain) -->
+                    <group string="Secret Key" if="secret_key_plain">
+                        <div class="alert alert-warning" role="alert">
+                            <strong>Cảnh báo:</strong> Secret key chỉ hiển thị một lần duy nhất khi tạo. 
+                            Vui lòng lưu lại secret key này ngay bây giờ. Bạn sẽ không thể xem lại secret key sau khi đóng form này.
+                        </div>
+                        <field name="secret_key_plain" readonly="1" password="True" 
+                               widget="text" placeholder="Secret key sẽ hiển thị ở đây khi tạo mới"/>
+                        <button name="action_clear_secret_key" type="object" string="Đã lưu secret key - Xóa khỏi màn hình" 
+                                class="oe_link" if="secret_key_plain"/>
+                    </group>
+
+                    <group>
+                        <field name="note" placeholder="Ghi chú về API key này..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Form View khi tạo mới - hiển thị cả public và secret key -->
+    <record id="view_api_key_form_create" model="ir.ui.view">
+        <field name="name">api.key.form.create</field>
+        <field name="model">api.key</field>
+        <field name="arch" type="xml">
+            <form string="Create API Key">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1"/>
+                            <field name="user_id" options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="expiration_date"/>
+                            <field name="is_active"/>
+                        </group>
+                    </group>
+
+                    <group string="API Key Information">
+                        <div class="alert alert-info" role="alert">
+                            <p><strong>Lưu ý:</strong></p>
+                            <ul>
+                                <li>Public key và Secret key sẽ được tự động tạo khi bạn lưu.</li>
+                                <li>Secret key chỉ hiển thị một lần duy nhất sau khi tạo.</li>
+                                <li>Vui lòng lưu lại cả Public key và Secret key ở nơi an toàn.</li>
+                            </ul>
+                        </div>
+                    </group>
+
+                    <group>
+                        <field name="note" placeholder="Ghi chú về API key này..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_api_key_search" model="ir.ui.view">
+        <field name="name">api.key.search</field>
+        <field name="model">api.key</field>
+        <field name="arch" type="xml">
+            <search string="Search API Keys">
+                <field name="name"/>
+                <field name="public_key"/>
+                <field name="user_id"/>
+                <filter string="Active" name="active" domain="[('is_active', '=', True)]"/>
+                <filter string="Inactive" name="inactive" domain="[('is_active', '=', False)]"/>
+                <filter string="Expired" name="expired" 
+                        domain="[('expiration_date', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="My Keys" name="my_keys" 
+                        domain="[('user_id', '=', uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="User" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Active Status" name="group_active" context="{'group_by': 'is_active'}"/>
+                    <filter string="Creation Date" name="group_create_date" context="{'group_by': 'create_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action cho API Keys -->
+    <record id="action_api_key" model="ir.actions.act_window">
+        <field name="name">API Keys</field>
+        <field name="res_model">api.key</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('user_id', '=', uid)]</field>
+        <field name="context">{'default_user_id': uid, 'search_default_my_keys': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo API Key mới
+            </p>
+            <p>
+                API Keys cho phép bạn xác thực các API requests. Mỗi API key bao gồm:
+            </p>
+            <ul>
+                <li><strong>Public Key:</strong> Dùng để xác định API key (có thể chia sẻ)</li>
+                <li><strong>Secret Key:</strong> Dùng để xác thực (phải giữ bí mật, chỉ hiển thị một lần khi tạo)</li>
+            </ul>
+            <p>
+                Sử dụng cặp Public/Secret key để đổi lấy JWT token tại endpoint <code>/api/v1/auth/token</code>
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_api_key_root"
+              name="API Keys"
+              parent="base.menu_administration"
+              sequence="100"
+              action="action_api_key"/>
+
+    <!-- Menu Item trong Settings (tùy chọn) -->
+    <menuitem id="menu_api_key_settings"
+              name="My API Keys"
+              parent="base.menu_users"
+              sequence="100"
+              action="action_api_key"/>
+
+</odoo>

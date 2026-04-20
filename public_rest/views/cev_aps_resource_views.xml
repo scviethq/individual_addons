@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_cev_aps_resource_form" model="ir.ui.view">
+            <field name="name">cev.aps.resource.form</field>
+            <field name="model">cev.aps.resource</field>
+            <field name="arch" type="xml">
+                <form string="Resource">
+                    <header>
+                        <field name="active" widget="boolean_toggle"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                            <h2>
+                                <field name="code"/>
+                            </h2>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="type"/>
+                                <field name="group_id" invisible="1"/>
+                                <field name="group_code"/>
+                                <field name="capacity"/>
+                                <field name="efficiency" widget="percentage"/>
+                            </group>
+                            <group>
+                                <field name="cost_per_hour"/>
+                                <field name="working_calendar_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Templates" name="templates">
+                                <field name="template_ids" widget="many2many_tags"/>
+                            </page>
+                            <page string="Notes" name="notes">
+                                <field name="note"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- List View -->
+        <record id="view_cev_aps_resource_list" model="ir.ui.view">
+            <field name="name">cev.aps.resource.list</field>
+            <field name="model">cev.aps.resource</field>
+            <field name="arch" type="xml">
+                <list string="Resources">  
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="type"/>
+<!--                    <field name="resource_type"/>-->
+                    <field name="group_id" invisible="1"/>
+                    <field name="group_code"/>
+                    <field name="capacity"/>
+                    <field name="efficiency" widget="percentage"/>
+                    <field name="cost_per_hour"/>
+                    <field name="working_calendar_id"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_cev_aps_resource_search" model="ir.ui.view">
+            <field name="name">cev.aps.resource.search</field>
+            <field name="model">cev.aps.resource</field>
+            <field name="arch" type="xml">
+                <search string="Search Resources">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="type"/>
+<!--                    <field name="resource_type"/>-->
+                    <field name="working_calendar_id"/>
+                    <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Inactive" name="inactive" domain="[('active', '=', False)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Resource Type" name="group_by_type" context="{'group_by': 'type'}"/>
+                        <filter string="Resource Group" name="group_by_group_code" context="{'group_by': 'group_code'}"/>
+                        <filter string="Working Calendar" name="group_by_calendar" context="{'group_by': 'working_calendar_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_cev_aps_resource" model="ir.actions.act_window">
+            <field name="name">Resources</field>
+            <field name="res_model">cev.aps.resource</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_cev_aps_resource_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first resource
+                </p>
+            </field>
+        </record>
+
+        <!--For CevApsItemCapacity-->
+        <record id="view_cev_aps_item_capacity_form" model="ir.ui.view">
+            <field name="name">cev.aps.item.capacity.form</field>
+            <field name="model">cev.aps.item.capacity</field>
+            <field name="arch" type="xml">
+                <form string="Item Capacity">
+                    <sheet>
+                        <group>
+                            <field name="resource_id"/>
+                            <field name="type"/>
+                            <field name="item_code"/>
+                        </group>
+                        <group>
+                            <field name="capacity"/>
+                            <field name="duration"/>
+                            <field name="setup_time"/>
+                            <field name="lag_time"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--For CevApsItemCapacity-->
+        <record id="view_cev_aps_item_capacity_list" model="ir.ui.view">
+            <field name="name">cev.aps.item.capacity.list</field>
+            <field name="model">cev.aps.item.capacity</field>
+            <field name="arch" type="xml">
+                <list string="Item Capacities">
+                    <field name="resource_id"/>
+                    <field name="type"/>
+                    <field name="item_code"/>
+                    <field name="capacity"/>
+                    <field name="duration"/>
+                    <field name="setup_time"/>
+                    <field name="lag_time"/>
+                </list>
+            </field>
+        </record>
+
+        <!--For CevApsItemCapacity-->
+        <record id="view_cev_aps_item_capacity_search" model="ir.ui.view">
+            <field name="name">cev.aps.item.capacity.search</field>
+            <field name="model">cev.aps.item.capacity</field>
+            <field name="arch" type="xml">
+                <search string="Item Capacities">
+                    <field name="resource_id"/>
+                    <field name="type"/>
+                    <field name="item_code"/>
+                </search>
+            </field>
+        </record>
+
+        <!--For CevApsItemCapacity-->
+        <record id="action_cev_aps_item_capacity" model="ir.actions.act_window">
+            <field name="name">Item Capacities</field>
+            <field name="res_model">cev.aps.item.capacity</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_cev_aps_item_capacity_search"/>
+        </record>
+<!--        <menuitem id="menu_cev_aps_item_capacity"-->
+<!--            name="Item Capacities"-->
+<!--            parent="menu_cev_aps_root"-->
+<!--            action="action_cev_aps_item_capacity"-->
+<!--            sequence="30"/>-->
+    </data>
+</odoo> 

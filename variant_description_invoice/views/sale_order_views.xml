@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Odoo 17+ / 19: <tree> was renamed to <list>.
+        The correct approach is to inherit sale.view_order_form and
+        target the <list> tag inside order_line via the page name.
+        This is what drives the optional columns toggle menu.
+    -->
+    <record id="view_sale_order_form_variant_desc" model="ir.ui.view">
+        <field name="name">sale.order.form.variant.description</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']/list/field[@name='name']"
+                   position="after">
+                <field name="variant_description_sale"
+                       optional="show"
+                       string="Variant Desc."/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

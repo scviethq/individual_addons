@@ -1,0 +1,244 @@
+/* Gantt Widget Styles */
+.o_gantt_scheduler_widget {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.o_gantt_scheduler_header {
+    background: #f8f9fa;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.o_gantt_scheduler_title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #374151;
+    margin: 0;
+}
+
+.o_gantt_scheduler_controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.o_gantt_scheduler_btn {
+    padding: 6px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #374151;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.o_gantt_scheduler_btn:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+.o_gantt_scheduler_btn.active {
+    background: #3b82f6;
+    color: #ffffff;
+    border-color: #3b82f6;
+}
+
+/* Timeline Styles */
+.o_gantt_scheduler_timeline {
+    background: #ffffff;
+    overflow-x: auto;
+    max-height: 600px;
+}
+
+.o_gantt_timeline_header {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 8px 0;
+}
+
+.o_gantt_time_axis {
+    min-width: 1200px;
+    height: 40px;
+    position: relative;
+}
+
+.o_gantt_time_labels {
+    display: flex;
+    height: 100%;
+}
+
+.o_gantt_time_label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #e5e7eb;
+    font-size: 11px;
+    color: #6b7280;
+}
+
+/* Resource Rows */
+.o_gantt_resources {
+    min-width: 1200px;
+}
+
+.o_gantt_resource_row {
+    display: flex;
+    border-bottom: 1px solid #e5e7eb;
+    min-height: 60px;
+}
+
+.o_gantt_resource_label {
+    width: 150px;
+    background: #f8f9fa;
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-weight: 500;
+    color: #374151;
+    font-size: 12px;
+}
+
+.o_gantt_resource_tasks {
+    flex: 1;
+    position: relative;
+    background: #ffffff;
+    min-height: 60px;
+}
+
+/* Task Styles */
+.o_gantt_task {
+    position: absolute;
+    top: 8px;
+    height: 44px;
+    background: #3498db;
+    border: 1px solid #2980b9;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    z-index: 1;
+}
+
+.o_gantt_task:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    z-index: 2;
+}
+
+.o_gantt_task:active {
+    cursor: grabbing;
+}
+
+.o_gantt_task_content {
+    padding: 4px 8px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 11px;
+}
+
+.o_gantt_task_name {
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_gantt_task_time {
+    font-size: 9px;
+    opacity: 0.8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_gantt_task_qty {
+    font-size: 9px;
+    opacity: 0.8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Task Colors */
+.o_gantt_task:nth-child(1) { background: #3498db; border-color: #2980b9; }
+.o_gantt_task:nth-child(2) { background: #e74c3c; border-color: #c0392b; }
+.o_gantt_task:nth-child(3) { background: #2ecc71; border-color: #27ae60; }
+.o_gantt_task:nth-child(4) { background: #f39c12; border-color: #e67e22; }
+.o_gantt_task:nth-child(5) { background: #9b59b6; border-color: #8e44ad; }
+.o_gantt_task:nth-child(6) { background: #1abc9c; border-color: #16a085; }
+
+/* Info Panel */
+.o_gantt_scheduler_info {
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.o_gantt_scheduler_stats {
+    display: flex;
+    gap: 16px;
+}
+
+.o_gantt_scheduler_stat {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.o_gantt_scheduler_stat_label {
+    font-weight: 500;
+}
+
+.o_gantt_scheduler_stat_value {
+    color: #374151;
+    font-weight: 600;
+}
+
+.o_gantt_scheduler_instructions {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .o_gantt_scheduler_header {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+    
+    .o_gantt_scheduler_controls {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .o_gantt_scheduler_info {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+    
+    .o_gantt_scheduler_stats {
+        flex-wrap: wrap;
+    }
+    
+    .o_gantt_resource_label {
+        width: 120px;
+    }
+}
